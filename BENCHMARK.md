@@ -6,10 +6,10 @@ We ran the same 16 coding tasks twice in Claude Code, once with Cupid connected 
 
 On 2026-10-22, across the same 16 coding tasks:
 
-- **Cost: 54% lower in total** than Opus ($2.47 charged by Cupid across the tasks vs. $5.39 for Opus).
+- **Cost: 50% lower in total** than Opus ($2.69 on Cupid across the tasks, with Cupid's 15% fee, vs. $5.39 for Opus).
 - **Quality: not worse than Opus in 81% of blind judgments** (88 of 108), from four judges that are not Claude.
 - **Hidden final checks: 15 of 15 passed** on the Cupid side (14 of 15 for Opus). One task had no such check.
-- **Savings vary by task, and some tasks cost more than Opus.** In this run one task cost 31% more on Cupid.
+- **Savings vary by task, and some tasks cost more than Opus.** In this run one task cost 42% more on Cupid.
 - **Cupid was slower** on 14 of 16 tasks, often around three times as long.
 
 ## Setup
@@ -43,9 +43,9 @@ We planned 17 tasks. One was dropped because our test harness failed on it.
 
 ## How cost was measured
 
-- **Cupid:** the amount actually charged to the test account for each task, from the gateway's billing records. The cost of judging (which used the same account) was taken out. Measured as the change in the account balance instead, Cupid's total comes to $2.35, which would make the saving a little larger; we use the higher $2.47.
+- **Cupid:** the model cost each task used, from the gateway's billing records, plus Cupid's 15% fee. On five tasks the model cost went over the request's Opus estimate, which is where the charge stops. For those five we count the estimate plus the 15% fee, which is more than the charge would be. The cost of judging (which used the same account) was taken out, except on one task, where the figure still includes about $0.12 of judging. Without it, Cupid's total would be $2.57 and the saving 52%; we use the higher $2.69.
 - **Opus:** the cost Claude Code reported for the session at API rates. A subscription is not billed per call, so this is what the same session would cost on the API with Opus only.
-- **Saving** for a task is 1 − Cupid ÷ Opus. The 54% is over the totals: 1 − $2.47 ÷ $5.39.
+- **Saving** for a task is 1 − Cupid ÷ Opus. The 50% is over the totals: 1 − $2.69 ÷ $5.39.
 
 ## How quality was judged
 
@@ -59,23 +59,23 @@ We planned 17 tasks. One was dropped because our test harness failed on it.
 
 | Kind of task | Saving | Cupid | Opus | Blind votes (Cupid win / tie / Opus win) | Hidden check (Cupid / Opus) |
 |---|---|---|---|---|---|
-| Web app feature | 82% | $0.093 | $0.529 | 0 / 8 / 0 | pass / pass |
-| Web app feature | 81% | $0.164 | $0.840 | 12 / 0 / 0 | pass / not passed |
-| Web app feature | 80% | $0.148 | $0.724 | 0 / 5 / 1 | pass / pass |
-| Web app feature | 40% | $0.302 | $0.500 | 0 / 5 / 1 | pass / pass |
-| Web app feature | 36% | $0.302 | $0.469 | 0 / 4 / 0 | pass / pass |
-| Bug fix from a symptom | 94% | $0.014 | $0.221 | 0 / 6 / 0 | pass / pass |
-| Bug fix from a symptom | −31% | $0.128 | $0.098 | 1 / 11 / 0 | pass / pass |
-| Node API feature with tests | 79% | $0.030 | $0.143 | 0 / 7 / 1 | pass / pass |
-| Unit tests and test setup | 22% | $0.403 | $0.519 | 0 / 0 / 4 | pass / pass |
-| Git commit | 20% | $0.050 | $0.062 | 2 / 0 / 4 | pass / pass |
-| Explain code | 36% | $0.117 | $0.185 | 1 / 3 / 2 | pass / pass |
-| Diagnose + current fact | 10% | $0.247 | $0.273 | 0 / 1 / 5 | no check |
-| Page from a public profile | 45% | $0.220 | $0.402 | 6 / 0 / 0 | pass / pass |
-| Image input (screenshot) | 61% | $0.091 | $0.235 | 1 / 5 / 0 | pass / pass |
-| Excel + Word → CSV | 10% | $0.101 | $0.113 | 0 / 6 / 0 | pass / pass |
-| Hangul `.hwpx` → JSON | 24% | $0.059 | $0.077 | 0 / 4 / 2 | pass / pass |
-| **All 16** | **54%** | **$2.47** | **$5.39** | **23 / 65 / 20** | **15 / 14 of 15** |
+| Web app feature | 81% | $0.101 | $0.529 | 0 / 8 / 0 | pass / pass |
+| Web app feature | 79% | $0.178 | $0.840 | 12 / 0 / 0 | pass / not passed |
+| Web app feature | 78% | $0.161 | $0.724 | 0 / 5 / 1 | pass / pass |
+| Web app feature | 34% | $0.329 | $0.500 | 0 / 5 / 1 | pass / pass |
+| Web app feature | 30% | $0.329 | $0.469 | 0 / 4 / 0 | pass / pass |
+| Bug fix from a symptom | 93% | $0.015 | $0.221 | 0 / 6 / 0 | pass / pass |
+| Bug fix from a symptom | −42% | $0.139 | $0.098 | 1 / 11 / 0 | pass / pass |
+| Node API feature with tests | 77% | $0.032 | $0.143 | 0 / 7 / 1 | pass / pass |
+| Unit tests and test setup | 15% | $0.439 | $0.519 | 0 / 0 / 4 | pass / pass |
+| Git commit | 13% | $0.054 | $0.062 | 2 / 0 / 4 | pass / pass |
+| Explain code | 31% | $0.128 | $0.185 | 1 / 3 / 2 | pass / pass |
+| Diagnose + current fact | 1% | $0.269 | $0.273 | 0 / 1 / 5 | no check |
+| Page from a public profile | 40% | $0.240 | $0.402 | 6 / 0 / 0 | pass / pass |
+| Image input (screenshot) | 58% | $0.099 | $0.235 | 1 / 5 / 0 | pass / pass |
+| Excel + Word to CSV | 2% | $0.111 | $0.113 | 0 / 6 / 0 | pass / pass |
+| Hangul `.hwpx` to JSON | 17% | $0.064 | $0.077 | 0 / 4 / 2 | pass / pass |
+| **All 16** | **50%** | **$2.69** | **$5.39** | **23 / 65 / 20** | **15 / 14 of 15** |
 
 Most tasks got up to eight votes, fewer where a judge was left out. Two tasks were judged on two result pairs and got 12. Amounts are rounded.
 
@@ -85,7 +85,7 @@ Most tasks got up to eight votes, fewer where a judge was left out. Two tasks we
 - **These are our own tasks.** They come from the kind of work we do, and they aren't a public benchmark. Your work may save more or less.
 - **The Opus figure is an API-rate equivalent**, not a bill. If you pay for a subscription, what you actually pay depends on your plan.
 - **Judges are models, not people.** We used four of them and swapped the order to reduce bias, but they can still be wrong.
-- **Cupid was slower.** Speed is not part of the 54% or the 81%.
+- **Cupid was slower.** Speed is not part of the 50% or the 81%.
 - **Cupid changes over time.** Models and routing are updated on the server, so a run next month will not give exactly these numbers. When we run it again, we'll post the new numbers here with their date.
 
 The number shown at the end of each request in the product ("Savings vs Opus") is a different thing: an estimate for that one request, not a side-by-side run. See [How Cupid picks a model](https://cupidcode.ai/docs/routing).

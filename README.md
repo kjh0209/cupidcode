@@ -10,7 +10,7 @@
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
   <a href="CHANGELOG.md"><img alt="Release 0.3.11" src="https://img.shields.io/badge/release-0.3.11-8b3dff.svg"></a>
   <a href="docs/install/"><img alt="Install: one line" src="https://img.shields.io/badge/install-curl%20%7C%20sh-2ea44f.svg"></a>
-  <a href="https://cupidcode.ai/docs/benchmark"><img alt="Benchmark: 54% lower cost vs Opus" src="https://img.shields.io/badge/benchmark-54%25%20lower%20cost%20vs%20Opus-ff7a59.svg"></a>
+  <a href="https://cupidcode.ai/docs/benchmark"><img alt="Benchmark: 50% lower cost vs Opus" src="https://img.shields.io/badge/benchmark-50%25%20lower%20cost%20vs%20Opus-ff7a59.svg"></a>
 </p>
 
 <p align="center">
@@ -40,11 +40,11 @@ Paired test on 2026-10-22: the same **16 coding tasks** run in Claude Code twice
 
 | | Result |
 |---|---|
-| **Billed cost** | **54% lower** than Opus: $2.47 charged by Cupid vs. $5.39 for Opus (API rates) |
+| **Cost** | **50% lower** than Opus: $2.69 on Cupid, with its 15% fee, vs. $5.39 for Opus (API rates) |
 | **Quality** | **Not worse than Opus in 81%** of blind judgments (88 of 108), from four judges that are not Claude |
 | **Hidden final checks** | **15 of 15** passed on the Cupid side (14 of 15 for Opus); one task had no such check |
 
-Savings vary by task: one task cost 31% more on Cupid, and Cupid was slower on 14 of 16 tasks. One run per task, on our own tasks, not a public benchmark. Method, per-task results and limits: [cupidcode.ai/docs/benchmark](https://cupidcode.ai/docs/benchmark) and [BENCHMARK.md](BENCHMARK.md).
+Savings vary by task: one task cost 42% more on Cupid, and Cupid was slower on 14 of 16 tasks. One run per task, on our own tasks, not a public benchmark. Method, per-task results and limits: [cupidcode.ai/docs/benchmark](https://cupidcode.ai/docs/benchmark) and [BENCHMARK.md](BENCHMARK.md).
 
 **Providers:** routes across models from Anthropic, OpenAI, Google, DeepSeek, Mistral, xAI, Moonshot AI, Alibaba Cloud, Z.ai, Cohere and more. The full list of recipients is in the [Privacy Policy](https://cupidcode.ai/privacy-en).
 
